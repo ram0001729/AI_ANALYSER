@@ -13,18 +13,16 @@ genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
 
 litellm.drop_params = True # Allows litellm to drop response_format for gemini
 
-# Keep Gemini as the default while allowing a locally served fine-tuned model.
-DEFAULT_MODEL = os.environ.get("LLM_MODEL", "gemini/gemini-1.5-pro-latest")
+# Use the fine-tuned model by default; override through LLM_MODEL if needed.
+DEFAULT_MODEL = os.environ.get("LLM_MODEL", "openai/qwen-code-review")
 
 
 def _openai_compatible_options() -> dict[str, str]:
     options = {}
-    api_base = os.environ.get("OPENAI_API_BASE")
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if api_base:
-        options["api_base"] = api_base
-    if api_key:
-        options["api_key"] = api_key
+    options["api_base"] = os.environ.get(
+        "OPENAI_API_BASE", "http://127.0.0.1:8001/v1"
+    )
+    options["api_key"] = os.environ.get("OPENAI_API_KEY", "local")
     return options
 
 class LLMGateway:

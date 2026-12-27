@@ -44,9 +44,9 @@ services:
     environment:
       - POSTGRES_SERVER=db
       - REDIS_URL=redis://redis:6379/0
-      - LLM_MODEL=${LLM_MODEL:-gemini/gemini-1.5-pro-latest}
-      - OPENAI_API_BASE=${OPENAI_API_BASE:-}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-openai/qwen-code-review}
+      - OPENAI_API_BASE=${OPENAI_API_BASE:-http://host.docker.internal:8001/v1}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-local}
     depends_on:
       - db
       - redis

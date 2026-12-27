@@ -50,4 +50,4 @@ A modern, full-stack, AI-powered Code Review Assistant inspired by CodeRabbit, G
 
 ## Fine-Tuned Qwen Model
 
-The backend can use the optional Qwen2.5-Coder-1.5B QLoRA model for review agents, repository analysis, and chat. Training, adapter merging, and local serving instructions are in [`backend/fine_tuning/README.md`](backend/fine_tuning/README.md). Gemini remains the default unless `LLM_MODEL` is configured.
+The backend defaults to the fine-tuned Qwen2.5-Coder-1.5B model through an OpenAI-compatible endpoint at `http://host.docker.internal:8001/v1`. Start the model server before running reviews. Copy `.env.example` to `.env` to override the model name or endpoint. Training, adapter merging, and serving instructions are in [`backend/fine_tuning/README.md`](backend/fine_tuning/README.md). Set `LLM_MODEL` to a Gemini model to switch back to Gemini.

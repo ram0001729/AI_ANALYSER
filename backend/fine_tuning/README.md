@@ -48,4 +48,4 @@ OPENAI_API_BASE=http://host.docker.internal:8001/v1
 OPENAI_API_KEY=local
 ```
 
-When running the API outside Docker, use the serving host's reachable address instead of `host.docker.internal`. Gemini remains the default when `LLM_MODEL` is unset. Review agents, repository analysis, and chat use the configured model.
+When running the API outside Docker, use the serving host's reachable address instead of `host.docker.internal` (the gateway defaults to `http://127.0.0.1:8001/v1`). Qwen is the default when `LLM_MODEL` is unset; set `LLM_MODEL` to a Gemini model to switch back. Review agents, repository analysis, and chat use the configured model.
