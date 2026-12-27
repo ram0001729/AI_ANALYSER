@@ -31,6 +31,10 @@ build/
 celerybeat-schedule
 celerybeat.pid
 
+# Fine-tuned model weights and local training data
+/backend/models/
+/backend/fine_tuning/data/
+
 # Logs
 logs/
 *.log

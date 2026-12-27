@@ -47,3 +47,7 @@ A modern, full-stack, AI-powered Code Review Assistant inspired by CodeRabbit, G
    npm install
    npm run dev
    ```
+
+## Fine-Tuned Qwen Model
+
+The backend can use the optional Qwen2.5-Coder-1.5B QLoRA model for review agents, repository analysis, and chat. Training, adapter merging, and local serving instructions are in [`backend/fine_tuning/README.md`](backend/fine_tuning/README.md). Gemini remains the default unless `LLM_MODEL` is configured.

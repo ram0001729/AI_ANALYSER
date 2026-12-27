@@ -13,8 +13,19 @@ genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
 
 litellm.drop_params = True # Allows litellm to drop response_format for gemini
 
-# Fallback to Gemini if no specific model requested, litellm will use GEMINI_API_KEY from environment
-DEFAULT_MODEL = "gemini/gemini-1.5-pro-latest"
+# Keep Gemini as the default while allowing a locally served fine-tuned model.
+DEFAULT_MODEL = os.environ.get("LLM_MODEL", "gemini/gemini-1.5-pro-latest")
+
+
+def _openai_compatible_options() -> dict[str, str]:
+    options = {}
+    api_base = os.environ.get("OPENAI_API_BASE")
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if api_base:
+        options["api_base"] = api_base
+    if api_key:
+        options["api_key"] = api_key
+    return options
 
 class LLMGateway:
     """Provider-agnostic interface for executing prompts and returning Pydantic models"""
@@ -67,7 +78,8 @@ class LLMGateway:
                     messages=messages,
                     response_format={"type": "json_object"},
                     temperature=0.1,
-                    timeout=30.0 # generous timeout for litellm
+                    timeout=30.0, # generous timeout for litellm
+                    **_openai_compatible_options()
                 )
                 raw_content = response.choices[0].message.content
                 
@@ -170,7 +182,8 @@ class LLMGateway:
                     model=model_name,
                     messages=messages,
                     temperature=0.3,
-                    timeout=30.0
+                    timeout=30.0,
+                    **_openai_compatible_options()
                 )
                 return response.choices[0].message.content
                 

@@ -89,8 +89,7 @@ async def websocket_endpoint(websocket: WebSocket, client_id: str):
                     try:
                         res = await LLMGateway.generate_result(
                             prompt=prompt,
-                            system_message="You are an AI code architect. Summarize this repository's purpose, structure, and potential architectural patterns based on its files. Identify any high-level issues.",
-                            model_name="gemini-2.5-flash"
+                            system_message="You are an AI code architect. Summarize this repository's purpose, structure, and potential architectural patterns based on its files. Identify any high-level issues."
                         )
                         
                         await manager.send_personal_message({
@@ -152,7 +151,7 @@ async def websocket_endpoint(websocket: WebSocket, client_id: str):
                     
                     # 3. Generate response using LLM
                     from app.ai.gateway.model import LLMGateway
-                    answer = await LLMGateway.generate_chat_response(prompt, system_message, model_name="gemini-2.5-flash")
+                    answer = await LLMGateway.generate_chat_response(prompt, system_message)
                     
                     # 4. Send back the response
                     await manager.send_personal_message({
